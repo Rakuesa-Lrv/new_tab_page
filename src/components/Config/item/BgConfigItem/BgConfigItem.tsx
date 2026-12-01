@@ -81,8 +81,7 @@ const BgConfigItem = ({
               <Radio
                 name='blur'
                 options={blurOptions}
-                checked={({value})=> (value===parseInt(background.blur))}
-                onClick={(value)=> {
+                onChange={(value)=> {
                   setBlur(`${value}px`);
                 }}
               />
