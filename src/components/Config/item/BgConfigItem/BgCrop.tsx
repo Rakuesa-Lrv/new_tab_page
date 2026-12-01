@@ -1,9 +1,8 @@
 import classes from './BgCrop.module.css';
 import Backdrop from '@/components/Backdrop';
 
-import defImg from '@/assets/1728455643607.jpg'
 import CloseX from '@/components/common/CloseX';
-import { useState, type Dispatch, type SetStateAction } from 'react';
+import { useState } from 'react';
 
 import Cropper, { type Area } from 'react-easy-crop';
 import { addBg } from '@/utils/db';
@@ -12,17 +11,10 @@ import useDisplayStore from '@/hooks/useDisplayStore';
 import getCropped from '@/utils/getCropped';
 import useConfigStore from '@/hooks/useConfigStore';
 
-interface Props {
-  setCropC: Dispatch<SetStateAction<boolean>>,
-}
+const BgCrop = ()=> {
 
-const BgCrop = ({
-  setCropC,
-}: Props)=> {
-
-  const { cropImg, showCrop, dispatch } = useStoreField(useDisplayStore, [
+  const { cropImg, dispatch } = useStoreField(useDisplayStore, [
     'cropImg',
-    'showCrop',
     'dispatch'
   ])
 
@@ -41,7 +33,6 @@ const BgCrop = ({
       const file = new File([blob], cropImg.name)
       const key = await addBg(file);
       dispatch({ act: 'crop', display: 'close' })
-      setCropC(true);
       setBackground(key);
     }catch {
       console.error('crop error');

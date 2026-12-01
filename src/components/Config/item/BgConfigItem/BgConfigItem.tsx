@@ -37,8 +37,7 @@ const BgConfigItem = ({
 }:Props)=> {
   const [err, setErr] = useState('');
 
-  const { cropImg, showCrop, dispatch } = useStoreField(useDisplayStore, [
-    'cropImg',
+  const { showCrop, dispatch } = useStoreField(useDisplayStore, [
     'showCrop',
     'dispatch'
   ])
@@ -54,16 +53,14 @@ const BgConfigItem = ({
     const list = await getAllBg();
     setBgList(list);
   }
-  
-  const [cropC, setCropC] = useState(false);
 
   useEffect(()=> {
     fetchBgList();
-  },[cropC])
+  }, [background.key])
 
   return (
     <>
-      {showCrop && <BgCrop setCropC={setCropC} />}
+      {showCrop && <BgCrop/>}
       <div
         className={`${classes.bgConfig} ${className}`}
       >

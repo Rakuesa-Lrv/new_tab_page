@@ -20,25 +20,6 @@ interface cropImg {
 }
 type State = Record<show, boolean> & { tar: Shortcut['id'], cropImg: cropImg };
 
-
-/* 
-  'add'
-    'close', 'open'
-  'update'
-    'close', 'open'
-    'tar'
-  'delete'
-    'close', 'open'
-    'tar'
-  'reverse'
-    'close', 'swap'
-    'tar'
-  'config'
-    'close', 'open'
-  'crop'
-    'close', 'open'
-    'cropImg'
-*/
 type Action = 
 | { display: Extract<display, 'open'>, act: Extract<act, 'crop'>, cropImg: cropImg }
 | { display: Extract<display, 'close'>, act: act }
