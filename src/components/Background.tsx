@@ -28,10 +28,11 @@ const Background = ({
 
   useEffect(()=> {
     fetchBg(background.key);
-  },[background]);
+  }, [background.key]);
 
   return (
     <div
+      key={background.key}
       className={classes.bg}
       style={{
         '--bgi': `url(${bg? bg: defbg})`,
