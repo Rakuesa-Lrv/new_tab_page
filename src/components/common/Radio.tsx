@@ -29,7 +29,10 @@ const Radio = <T extends value>({
   className,
   onClick,
 }: Props<T>)=> (
-  <>
+  <div
+    className={`${classes.radio} ${className}`}
+    style={style}
+  >
     {options.map(item=> {
       let value: T;
       let label: string;
@@ -45,8 +48,7 @@ const Radio = <T extends value>({
       })();
       return (
         <label
-          style={style}
-          className={`${className} ${classes.label}`}
+          className={classes.label}
         >
           <input 
             type='radio' 
@@ -62,7 +64,7 @@ const Radio = <T extends value>({
         </label>
       )
     })}
-  </>
+  </div>
 )
 
 export default Radio;

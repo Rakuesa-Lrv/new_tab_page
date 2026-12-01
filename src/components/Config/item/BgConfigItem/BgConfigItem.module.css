@@ -12,14 +12,49 @@
   padding: 1.4rem 0;
   color: #1c3041d2;
 
+  padding: 1.4rem 1rem;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  scrollbar-width: .1rem;
   align-items: center;
-  gap: 2rem;
+  scrollbar-width: .1rem;
+  gap: 1rem;
 }
-
+.edit {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: .8rem;
+}
+.edit>p {
+  font-size: 1.2rem;
+}
+.editItem,
+.bgHistory>p {
+  padding: 0 .8rem;
+}
+.blur {
+  display: inline-flex;
+  align-items: center;
+  font-size: .9rem;
+  gap: .8rem;
+}
+.separator {
+  height: .06rem;
+  width: 90%;
+  background-color: #8cafcbb7;
+  --shadow: #80a2beb7;
+  box-shadow: 
+    -1px 0px 1px var(--shadow),
+    1px 0px 1px var(--shadow),
+    0px -1px 1px var(--shadow),
+    0px 1px 1px var(--shadow);
+}
+.bgHistory {
+  width: 100%;
+}
+.bgHistory>p {
+  font-size: .9rem;
+}
 .bgGrid {
   width: 100%;
   max-height: 36rem;

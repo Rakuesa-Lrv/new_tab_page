@@ -68,79 +68,93 @@ const BgConfigItem = ({
         className={`${classes.bgConfig} ${className}`}
       >
         <div
-          className={classes.current}
+          className={classes.edit}
         >
           <p>背景图像编辑</p>
-          <Radio
-            name='blur'
-            options={blurOptions}
-            checked={({value})=> (value===parseInt(background.blur))}
-            onClick={(value)=> {
-              setBlur(`${value}px`);
-            }}
-          />
-          <div className={classes.separator} ></div>
+          <div
+            className={classes.editItem}
+          >
+          <div
+              className={classes.blur}
+            >
+              背景模糊:
+              <Radio
+                name='blur'
+                options={blurOptions}
+                checked={({value})=> (value===parseInt(background.blur))}
+                onClick={(value)=> {
+                  setBlur(`${value}px`);
+                }}
+              />
+            </div>
+          </div>
+
+        </div>
+        <div className={classes.separator} ></div>
+        <div
+          className={classes.bgHistory}
+        >
           <p>历史背景</p>
+          <div
+            className={classes.bgGrid}
+          >
+            <label>
+              <div
+                className={`${classes.bgDisplay} ${classes.uploadDisplay}`}
+              >
+                <div
+                  className={classes.bgContain}
+                >
+                  <img 
+                    className={classes.bgImg}
+                    src={uploadIcon} 
+                  />
+                </div>
+                <span>
+                  上传自定义背景
+                </span>
+              </div>
+              <input 
+                type='file' 
+                name='background' 
+                className='sr-only'
+                accept='image/png, image/jpeg, image/bmp' 
+                onChange={(e)=> {
+                  const curr = e.currentTarget;
+                  const file = curr.files?.[0];
+                  if(!file) {
+                    setErr('获取图像失败');
+                    return;
+                  };
+                  dispatch({ act: 'crop', display: 'open', cropImg: { url: URL.createObjectURL(file), name: file.name  }});
+                }}
+              />
+            </label>
+            {bgList.map(item=> (
+              <div
+                className={classes.bgDisplay}
+                key={item.id}
+                data-selected={item.id===background.key}
+                onClick={()=> {
+                  setBackground(item.id);
+                  // URL.revokeObjectURL(background);
+                }}
+              >
+                <div
+                  className={classes.bgContain}
+                >
+                  <img 
+                    className={classes.bgImg}
+                    src={URL.createObjectURL(item.blob)} 
+                    alt={item.name}
+                  />
+                </div>
+                <p className={classes.bgName}>{item.name}</p>
+              </div>
+            ))}
+          </div>
         </div>
 
-        <div
-          className={classes.bgGrid}
-        >
-          <label>
-            <div
-              className={`${classes.bgDisplay} ${classes.uploadDisplay}`}
-            >
-              <div
-                className={classes.bgContain}
-              >
-                <img 
-                  className={classes.bgImg}
-                  src={uploadIcon} 
-                />
-              </div>
-              <span>
-                上传自定义背景
-              </span>
-            </div>
-            <input 
-              type='file' 
-              name='background' 
-              className='sr-only'
-              accept='image/png, image/jpeg, image/bmp' 
-              onChange={(e)=> {
-                const curr = e.currentTarget;
-                const file = curr.files?.[0];
-                if(!file) {
-                  setErr('获取图像失败');
-                  return;
-                };
-                dispatch({ act: 'crop', display: 'open', cropImg: { url: URL.createObjectURL(file), name: file.name  }});
-              }}
-            />
-          </label>
-          {bgList.map(item=> (
-            <div
-              className={classes.bgDisplay}
-              key={item.id}
-              data-selected={item.id===background.key}
-              onClick={()=> {
-                setBackground(item.id);
-                // URL.revokeObjectURL(background);
-              }}
-            >
-              <div
-                className={classes.bgContain}
-              >
-                <img 
-                  className={classes.bgImg}
-                  src={URL.createObjectURL(item.blob)} 
-                  alt={item.name}
-                />
-              </div>
-              <p className={classes.bgName}>{item.name}</p>
-            </div>
-          ))}
-        </div>
       </div>
     </>
 
