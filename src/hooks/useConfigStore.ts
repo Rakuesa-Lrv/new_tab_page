@@ -12,11 +12,26 @@ export interface Shortcut {
   name: string,
 }
 
-interface State {
+interface Background {
+  key: string,
+  blur: `${number}px`,
+}
+
+const isBlurPx = (blur: string):  blur is Background['blur'] => (blur.includes('px'));
+
+interface StateV1 {
   defaultEngine: engine,
   shortCutList: Shortcut[],
   background: string,
 }
+interface State {
+  defaultEngine: engine,
+  shortCutList: Shortcut[],
+  background: Background,
+}
+type PersistState = StateV1 | State;
+
+const isStateV1 = (state: PersistState): state is StateV1 => ( typeof state.background === 'string' );
 
 type changeShortcutAction = 
 | { type: 'PUSH', shortcut: Omit<Shortcut, 'id'> }
@@ -28,7 +43,10 @@ const useConfigStore = create(persist(immer(combine(
   {
     defaultEngine: 'Google',
     shortCutList: [],
-    background: '',
+    background: {
+      key: '',
+      blur: '0px',
+    },
   } as State,
   (set)=> ({
     setEngine: (engine: engine)=> {
@@ -63,15 +81,32 @@ const useConfigStore = create(persist(immer(combine(
     },
     setBackground: (key: string)=> {
       set(draft=> {
-        draft.background = key;
+        draft.background.key = key;
+      })
+    },
+    setBlur: (blur: Background['blur'] | `${number}`)=> {
+      set(draft=> {
+        draft.background.blur = isBlurPx(blur)? blur: `${blur}px`;
       })
     }
   })
 )), { 
   name: '_ZN_config_storge',
-  version: 1,
+  version: 2,
   storage: wxtLocalStorage<State>(),
   skipHydration: true,
+  migrate: (persisted: any, version)=> {
+    console.log(persisted, version);
+    
+    const state = persisted as PersistState;
+    if(version===1 && isStateV1(state)) {
+      return {
+        ...state,
+        background: { key: state.background, blur: '0px' }
+      } as State
+    }
+    return persisted;
+  }
 }));
 
 export default useConfigStore;

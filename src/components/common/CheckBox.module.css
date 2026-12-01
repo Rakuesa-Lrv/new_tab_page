@@ -1,0 +1,37 @@
+.checkBox {
+  appearance: none;
+  cursor: pointer;
+}
+
+.checkBox:disabled {
+  cursor: not-allowed;
+}
+
+.checkBox {
+  width: .8rem;
+  height: .8rem;
+  border: #697c8c7f solid .01rem;
+  box-shadow: 
+    -1px 0px 1px var(--shadow),
+    1px 0px 1px var(--shadow),
+    0px -1px 1px var(--shadow),
+    0px 1px 1px var(--shadow);
+  background-color: #d2e6f67f;
+  border-radius: .2rem;
+}
+.checkBox:hover,
+.checkBox:checked,
+.checkBox:focus-visible {
+    background-color: #cadfeec0;
+    box-shadow: 
+    -1px 0px 2px var(--focus),
+    1px 0px 2px var(--focus),
+    0px -1px 2px var(--focus),
+    0px 1px 2px var(--focus);
+
+}
+.checkBox:checked {
+  background-image: url('/src/assets/check.svg');
+  background-repeat: no-repeat;
+  background-size: cover;
+}

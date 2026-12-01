@@ -27,15 +27,16 @@ const Background = ({
   }
 
   useEffect(()=> {
-    fetchBg(background);
-  },[background])
+    fetchBg(background.key);
+  },[background]);
 
   return (
     <div
       className={classes.bg}
       style={{
-        // backgroundImage: `url(${bg? bg: defbg})`
         '--bgi': `url(${bg? bg: defbg})`,
+        '--blur': background.blur,
+        '--inset': '-20px'
       }as CSSProperties}
       onClick={(e)=> {
         e.stopPropagation();

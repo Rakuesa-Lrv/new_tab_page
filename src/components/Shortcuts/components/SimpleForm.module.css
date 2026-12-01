@@ -62,46 +62,6 @@
   user-select: none;
 }
 
-[type='checkbox'] {
-  appearance: none;
-  cursor: pointer;
-}
-
-input:disabled,
-[type='checkbox']:disabled {
-  cursor: not-allowed;
-}
-
-.form>label>input[type='checkbox'] {
-  width: .8rem;
-  height: .8rem;
-  border: #697c8c7f solid .01rem;
-  box-shadow: 
-    -1px 0px 1px var(--shadow),
-    1px 0px 1px var(--shadow),
-    0px -1px 1px var(--shadow),
-    0px 1px 1px var(--shadow);
-  background-color: #d2e6f67f;
-  border-radius: .2rem;
-}
-[type='checkbox']:hover,
-[type='checkbox']:checked,
-[type='checkbox']:focus-visible {
-    background-color: #cadfeec0;
-    box-shadow: 
-    -1px 0px 2px var(--focus),
-    1px 0px 2px var(--focus),
-    0px -1px 2px var(--focus),
-    0px 1px 2px var(--focus);
-
-}
-[type='checkbox']:checked {
-  background-image: url('/src/assets/check.svg');
-  background-repeat: no-repeat;
-  background-size: cover;
-  background-color: #bfa;
-}
-
 .btnList {
   display: inline-flex;
   justify-content: end;
@@ -109,10 +69,12 @@ input:disabled,
 }
 .btnList>button {
   border-radius: .3rem;
+  background-color: #c4cbd15d;
+
   box-shadow: 
-  -2px 0px 2px var(--shadow),
-  2px 0px 2px var(--shadow),
-  0px 2px 2px var(--shadow);
+    -2px 0px 2px var(--shadow),
+    2px 0px 2px var(--shadow),
+    0px 2px 2px var(--shadow);
 }
 .btnList>button:hover,
 .btnList>button:focus-visible {

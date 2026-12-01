@@ -36,6 +36,7 @@ label:has(
 
 body {
   perspective: 800px;
+  overflow: hidden;
 }
 
 #root {

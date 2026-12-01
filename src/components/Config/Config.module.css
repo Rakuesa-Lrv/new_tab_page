@@ -5,6 +5,7 @@
 }
 
 .config {
+  user-select: none;
   position: relative;
   width: 65%;
   display: flex;

@@ -13,6 +13,7 @@ import useConfigStore from '@/hooks/useConfigStore';
 import type { act } from '@/hooks/useDisplayStore';
 
 import CloseX from '@/components/common/CloseX';
+import CheckBox from '@/components/common/CheckBox';
 
 interface Input extends Omit<Shortcut, 'id'> {
   isCustomIcon: boolean,
@@ -150,10 +151,9 @@ const SimpleForm = ({
             </label>
             <label>
               <span>自定义图标</span>
-              <input 
+              <CheckBox 
                 disabled={act==='delete'}
                 checked={act==='delete' || input.isCustomIcon}
-                type='checkbox' 
                 name='isCustomIcon'
                 onChange={(e)=> {
                   const checked = e.currentTarget.checked;

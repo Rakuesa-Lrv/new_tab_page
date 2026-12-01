@@ -118,3 +118,21 @@ newTabPage/
 - 其他各库的贡献者
 - 各技术文档编撰者
 - 整个开源社区
+
+```tsx
+const { showAdd, showUpdate, showDelete, showReverse, tar } = useStoreField(useDisplayStore, [
+  'showAdd',
+  'showUpdate',
+  'showDelete',
+  'showReverse',
+  'tar'
+])
+
+const { showAdd, showUpdate, showDelete, showReverse, tar } = useDisplayStore(useShallow(state=> ({
+  showAdd: state.showAdd,
+  showUpdate: state.showUpdate,
+  showDelete: state.showDelete,
+  showReverse: state.showReverse,
+  tar: state.tar,
+})));
+```

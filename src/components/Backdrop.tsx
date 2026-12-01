@@ -20,9 +20,7 @@ const Backdrop = ({
       onPointerUp={
         option
         ? ((e)=> {
-          e.currentTarget===e.target && (()=> {
-            option.onClose();
-          })();
+          e.currentTarget===e.target && option.onClose();
         })
         : undefined
       }

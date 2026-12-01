@@ -7,16 +7,20 @@
   justify-content: center;
 
   user-select: none;
+  overflow: hidden;
 }
 
 .bg::before {
   content: "";
-  width: 100%;
-  height: 100%;
+  /* width: 100%;
+  height: 100%; */
   position: fixed;
   z-index: -1;
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center;
   background-image: var(--bgi);
+  filter: blur(var(--blur));
+  transform: scale(var(--scale));
+  inset: var(--inset)
 }

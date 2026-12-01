@@ -8,9 +8,29 @@ import { useEffect, useState } from 'react';
 import { getAllBg, addBg, type Bg } from '@/utils/db';
 import useConfigStore from '@/hooks/useConfigStore';
 import useDisplayStore from '@/hooks/useDisplayStore';
+
 import BgCrop from './BgCrop';
+import Radio from '@/components/common/Radio';
+
+import type { Option } from '@/components/common/Radio';
 
 interface Props extends React.HTMLAttributes<HTMLDivElement> {}
+
+const blurOptions = [
+  {
+    label: '无',
+    value: 0
+  }, {
+    label: '轻',
+    value: 4
+  }, {
+    label: '中',
+    value: 8
+  }, {
+    label: '重',
+    value: 16
+  },
+] as Option<number>[];
 
 const BgConfigItem = ({
   className
@@ -23,9 +43,10 @@ const BgConfigItem = ({
     'dispatch'
   ])
   
-  const { background, setBackground } = useStoreField(useConfigStore, [
+  const { background, setBackground, setBlur } = useStoreField(useConfigStore, [
     'background',
     'setBackground',
+    'setBlur'
   ])
 
   const [bgList, setBgList] = useState<Bg[]>([]);
@@ -46,11 +67,18 @@ const BgConfigItem = ({
       <div
         className={`${classes.bgConfig} ${className}`}
       >
-        
         <div
           className={classes.current}
         >
           <p>背景图像编辑</p>
+          <Radio
+            name='blur'
+            options={blurOptions}
+            checked={({value})=> (value===parseInt(background.blur))}
+            onClick={(value)=> {
+              setBlur(`${value}px`);
+            }}
+          />
           <div className={classes.separator} ></div>
           <p>历史背景</p>
         </div>
@@ -94,7 +122,7 @@ const BgConfigItem = ({
             <div
               className={classes.bgDisplay}
               key={item.id}
-              data-selected={item.id===background}
+              data-selected={item.id===background.key}
               onClick={()=> {
                 setBackground(item.id);
                 // URL.revokeObjectURL(background);

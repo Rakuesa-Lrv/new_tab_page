@@ -1,0 +1,61 @@
+.label {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: .2rem;
+}
+
+.radioItem {
+  appearance: none;
+  cursor: pointer;
+
+  position: relative;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.radioItem:disabled {
+  cursor: not-allowed;
+}
+
+.radioItem {
+  width: 1rem;
+  height: 1rem;
+  border: #697c8c7f solid .01rem;
+  box-shadow: 
+    -1px 0px 1px var(--shadow),
+    1px 0px 1px var(--shadow),
+    0px -1px 1px var(--shadow),
+    0px 1px 1px var(--shadow);
+  background-color: #d2e6f67f;
+  border-radius: 50%;
+  position: relative;
+}
+.radioItem:hover,
+.radioItem:checked,
+.radioItem:focus-visible {
+  background-color: #cadfeec0;
+    box-shadow: 
+    -1px 0px 2px var(--focus),
+    1px 0px 2px var(--focus),
+    0px -1px 2px var(--focus),
+    0px 1px 2px var(--focus);
+
+}
+.radioItem:checked::after{
+  position: absolute;
+
+  content: '';
+  border-radius: 50%;
+
+  height: 64%;
+  aspect-ratio: 1/1;
+  background-color: #4fa0f197;
+  --shadow: #72b7da57;
+  box-shadow: 
+    -1px 0px 1px var(--shadow),
+    1px 0px 1px var(--shadow),
+    0px -1px 1px var(--shadow),
+    0px 1px 1px var(--shadow);
+}
