@@ -83,10 +83,13 @@
 .bgDisplay:hover {
   transform: scale(1.035);
 }
-.bgDisplay>span {
+.bgName {
   width: 100%;
   text-align: center;
-  padding: .2rem 0 .3rem;
+  padding: .2rem .4rem .3rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
 }
 .bgDisplay[data-selected='true'] {
   box-shadow: 

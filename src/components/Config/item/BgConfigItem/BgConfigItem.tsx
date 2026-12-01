@@ -137,7 +137,7 @@ const BgConfigItem = ({
                   alt={item.name}
                 />
               </div>
-              <span>{item.name}</span>
+              <p className={classes.bgName}>{item.name}</p>
             </div>
           ))}
         </div>
