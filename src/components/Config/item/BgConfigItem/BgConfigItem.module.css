@@ -88,9 +88,8 @@
 }
 
 .bgDisplay.uploadDisplay {
-  overflow: visible;
   border-radius: .4rem;
-  outline: dotted #1c3041d2;
+  /* outline: dotted #1c3041d2; */
 }
 .uploadDisplay>.bgContain {
   border-bottom: dotted #1c30416f;
