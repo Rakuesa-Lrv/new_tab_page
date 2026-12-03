@@ -96,7 +96,7 @@ const useConfigStore = create(persist(immer(combine(
   storage: wxtLocalStorage<State>(),
   skipHydration: true,
   migrate: (persisted: any, version)=> {
-    console.log(persisted, version);
+    // console.log(persisted, version);
     
     const state = persisted as PersistState;
     if(version===1 && isStateV1(state)) {

@@ -56,8 +56,6 @@ const SimpleForm = ({
 
   const getDefaultName = (url: string)=> (URL.canParse(url)? new URL(url)?.hostname: '');
   const getDefaultIconUrl = (url: string) => chromeTabGet(url);
-
-  console.log(initial);
   
   const [input, updateInput] = useImmer<Input>({
     name: initial?.name ?? '',

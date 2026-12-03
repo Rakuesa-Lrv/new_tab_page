@@ -5,11 +5,12 @@ import Shortcuts from "@/components/Shortcuts/Shortcuts";
 
 const App = ()=> {
   return (
-    <Background>
+    <>
+      <Background/>
       <Search />
       <Shortcuts />
       <ConfigBtn />
-    </Background>
+    </>
   )
 }
 

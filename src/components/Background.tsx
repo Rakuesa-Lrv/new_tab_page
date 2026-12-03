@@ -1,5 +1,6 @@
-import useStoreField from '@/hooks/useStoreField';
 import classes from './Background.module.css';
+
+import useStoreField from '@/hooks/useStoreField';
 
 import defbg from '@/assets/EV_A07.png'
 import useDisplayStore from '@/hooks/useDisplayStore';
@@ -22,8 +23,9 @@ const Background = ({
   const [bg, setBg] = useState('');
 
   const fetchBg = async (key: string)=> {
-    const bg = await getBg(key);
-    bg && setBg(URL.createObjectURL(bg?.blob));
+    const newBg = await getBg(key);
+    URL.revokeObjectURL(bg);
+    newBg && setBg(URL.createObjectURL(newBg?.blob));
   }
 
   useEffect(()=> {

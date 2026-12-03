@@ -11,7 +11,7 @@ import BgConfigItem from './item/BgConfigItem/BgConfigItem';
 import { useState } from 'react';
 
 const Config = ()=> {
-
+  
   const [config, setConfigItem] = useState<typeof configItem[number]['item']>('background');
 
   const { dispatch } = useStoreField(useDisplayStore, [
@@ -46,7 +46,7 @@ const Config = ()=> {
             </div>
           ))}
         </div>
-        {config==='background' && <BgConfigItem className={classes.configItem} />}
+        {config==='background' && <BgConfigItem className={classes.configItem} key='_ZN_bg_config' />}
 
       </div>
     </Backdrop>

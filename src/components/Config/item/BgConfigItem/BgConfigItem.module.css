@@ -87,16 +87,7 @@
   }
 }
 
-.bgDisplay.uploadDisplay {
-  border-radius: .4rem;
-  /* outline: dotted #1c3041d2; */
-}
-.uploadDisplay>.bgContain {
-  border-bottom: dotted #1c30416f;
-}
-.uploadDisplay>.bgContain>.bgImg {
-  transform: scale(.2);
-}
+
 .bgDisplay {
   transition: all .15s;
   display: inline-flex;
@@ -116,6 +107,16 @@
 }
 .bgDisplay:hover {
   transform: scale(1.035);
+}
+.bgDisplay.uploadDisplay {
+  border-radius: .4rem;
+  /* outline: dotted #1c3041d2; */
+}
+.uploadDisplay>.bgContain {
+  border-bottom: dotted #1c30416f;
+}
+.uploadDisplay>.bgContain>.bgImg {
+  transform: scale(.2);
 }
 .bgName {
   width: 100%;

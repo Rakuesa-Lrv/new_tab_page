@@ -4,8 +4,8 @@ import useStoreField from '@/hooks/useStoreField';
 // import { UploadIcon } from '@radix-ui/react-icons';
 import uploadIcon from '@/assets/upload.svg';
 
-import { useEffect, useState } from 'react';
-import { getAllBg, addBg, type Bg } from '@/utils/db';
+import { use, useEffect, useMemo, useRef, useState, type RefObject } from 'react';
+import { getAllBg, addBg, type Bg, putBg, getBg } from '@/utils/db';
 import useConfigStore from '@/hooks/useConfigStore';
 import useDisplayStore from '@/hooks/useDisplayStore';
 
@@ -13,6 +13,7 @@ import BgCrop from './BgCrop';
 import Radio from '@/components/common/Radio';
 
 import type { Option } from '@/components/common/Radio';
+import { useImmer, type DraftFunction } from 'use-immer';
 
 interface Props extends React.HTMLAttributes<HTMLDivElement> {}
 
@@ -32,9 +33,62 @@ const blurOptions = [
   },
 ] as Option<number>[];
 
+interface BDProps {
+  item: Bg,
+  bgList: Bg[],
+  setBgList: (arg: Bg[] | DraftFunction<Bg[]>) => void,
+}
+
+const BgDisplay = ({
+  item,
+  bgList,
+  setBgList,
+}: BDProps)=> {
+  const url = useMemo(()=> URL.createObjectURL(item.blob), [item.blob]);
+
+  useEffect(()=> (()=> URL.revokeObjectURL(url)), [url]);
+
+  const { background, setBackground } = useStoreField(useConfigStore, [
+    'background',
+    'setBackground',
+  ])
+
+  return (
+    <div
+      className={classes.bgDisplay}
+      data-selected={item.id===background.key}
+      onClick={()=> {
+        const selectedBgIdx = bgList.findIndex(value=> value.id===item.id);
+        const selBg = bgList[selectedBgIdx];
+        selBg && (()=> {
+          const newBg = {...selBg, date: Date.now()};
+          putBg(newBg);
+          setBackground(item.id);
+          setBgList(draft=> {
+            draft.splice(selectedBgIdx, 1);
+            draft.push(newBg);
+          })
+        })();
+      }}
+    >
+      <div
+        className={classes.bgContain}
+      >
+        <img 
+          className={classes.bgImg}
+          src={url}
+          alt={item.name}
+        />
+      </div>
+      <p className={classes.bgName}>{item.name}</p>
+    </div>
+  )
+}
+
 const BgConfigItem = ({
   className
 }:Props)=> {
+
   const [err, setErr] = useState('');
 
   const { showCrop, dispatch } = useStoreField(useDisplayStore, [
@@ -48,15 +102,17 @@ const BgConfigItem = ({
     'setBlur'
   ])
 
-  const [bgList, setBgList] = useState<Bg[]>([]);
-  const fetchBgList = async ()=> {
-    const list = await getAllBg();
-    setBgList(list);
-  }
+  const [bgList, setBgList] = useImmer<Bg[]>([]);
+
+  const objectUrlsRef = useRef(new Set<string>());
 
   useEffect(()=> {
-    fetchBgList();
-  }, [background.key])
+    ;(async ()=> {
+      const list = await getAllBg();
+      setBgList(list);
+    })();
+    return ()=> objectUrlsRef.current?.forEach(item=> URL.revokeObjectURL(item));
+  }, []);
 
   return (
     <>
@@ -126,28 +182,13 @@ const BgConfigItem = ({
                 }}
               />
             </label>
-            {bgList.map(item=> (
-              <div
-                className={classes.bgDisplay}
-                key={item.id}
-                data-selected={item.id===background.key}
-                onClick={()=> {
-                  setBackground(item.id);
-                  // URL.revokeObjectURL(background);
-                }}
-              >
-                <div
-                  className={classes.bgContain}
-                >
-                  <img 
-                    className={classes.bgImg}
-                    src={URL.createObjectURL(item.blob)} 
-                    alt={item.name}
-                  />
-                </div>
-                <p className={classes.bgName}>{item.name}</p>
-              </div>
-            ))}
+            {bgList.toReversed().map(item=> {
+              const url = URL.createObjectURL(item.blob);
+              objectUrlsRef.current.add(url);
+              return (
+                <BgDisplay item={item} bgList={bgList} setBgList={setBgList} key={item.id} />
+              )
+            })}
           </div>
         </div>
 

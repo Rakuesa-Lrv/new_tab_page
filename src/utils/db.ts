@@ -1,23 +1,24 @@
-import { openDB, type DBSchema } from "idb";
+import { openDB, type DBSchema } from 'idb';
 
 export interface Bg {
   id: string,
   blob: Blob,
   name: string,
-  createdAt: number
+  date: number
 }
 
 interface BgDB extends DBSchema {
   backgrounds: {
     key: string,
     value: Bg,
+    indexes: {
+      selectedAt: number,
+    }
   }
 }
 
-export const dbPromise = openDB<BgDB>('bgDb', 1, {
-  upgrade(db) {
-    db.createObjectStore('backgrounds', { keyPath: 'id', autoIncrement: true })
-  }
+export const dbPromise = openDB<BgDB>('bgDb', 2, {
+  upgrade: (db)=> db.createObjectStore('backgrounds', { keyPath: 'id' }).createIndex('selectedAt', 'date')
 })
 
 export const addBg = async (file: File)=> {
@@ -26,12 +27,16 @@ export const addBg = async (file: File)=> {
     id: crypto.randomUUID(),
     blob: file,
     name: file.name,
-    createdAt: Date.now(),
+    date: Date.now(),
   })
+}
+export const putBg = async (bg: Bg)=> {
+  const db = await dbPromise;
+  return await db.put('backgrounds', bg);
 }
 export const getAllBg = async ()=> {
   const db = await dbPromise;
-  const bgs = await db.getAll('backgrounds');
+  const bgs = await db.getAllFromIndex('backgrounds', 'selectedAt');
   return bgs;
 }
 export const deleteBg = async (key: BgDB['backgrounds']['key'])=> {
