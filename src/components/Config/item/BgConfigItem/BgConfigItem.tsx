@@ -1,7 +1,6 @@
 import classes from './BgConfigItem.module.css';
 
 import useStoreField from '@/hooks/useStoreField';
-// import { UploadIcon } from '@radix-ui/react-icons';
 import uploadIcon from '@/assets/upload.svg';
 
 import { use, useEffect, useMemo, useRef, useState, type RefObject } from 'react';
@@ -104,14 +103,11 @@ const BgConfigItem = ({
 
   const [bgList, setBgList] = useImmer<Bg[]>([]);
 
-  const objectUrlsRef = useRef(new Set<string>());
-
   useEffect(()=> {
     ;(async ()=> {
       const list = await getAllBg();
       setBgList(list);
     })();
-    return ()=> objectUrlsRef.current?.forEach(item=> URL.revokeObjectURL(item));
   }, []);
 
   return (
@@ -182,19 +178,18 @@ const BgConfigItem = ({
                 }}
               />
             </label>
-            {bgList.toReversed().map(item=> {
-              const url = URL.createObjectURL(item.blob);
-              objectUrlsRef.current.add(url);
-              return (
-                <BgDisplay item={item} bgList={bgList} setBgList={setBgList} key={item.id} />
-              )
-            })}
+            {bgList.toReversed().map(item=> (
+              <BgDisplay 
+                key={item.id} 
+                item={item} 
+                bgList={bgList} 
+                setBgList={setBgList} 
+              />
+            ))}
           </div>
         </div>
-
       </div>
     </>
-
   )
 }
 
