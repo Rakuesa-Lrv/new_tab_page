@@ -4,14 +4,14 @@
 
 .deleta {
   color: #e41441d6;
-  background-color: #eecad2c0;
+  background-color: #eecad2c0 !important;
   box-shadow: 
     -1px 0px 2px var(--warning),
     1px 0px 2px var(--warning),
     0px -1px 2px var(--warning),
-    0px 1px 2px var(--warning);
+    0px 1px 2px var(--warning) !important;
 }
 .deleta:hover,
 .deleta:focus-visible {
-  background-color: #f1b4c2c0;
+  background-color: #f1b4c2c0 !important;
 }

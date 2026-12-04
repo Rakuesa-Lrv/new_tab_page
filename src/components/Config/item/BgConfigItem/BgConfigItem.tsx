@@ -3,8 +3,8 @@ import classes from './BgConfigItem.module.css';
 import useStoreField from '@/hooks/useStoreField';
 import uploadIcon from '@/assets/upload.svg';
 
-import { use, useCallback, useEffect, useMemo, useRef, useState, type RefObject } from 'react';
-import { getAllBg, addBgFromFile, type Bg, putBg, getBg } from '@/utils/db';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { getAllBg, type Bg, putBg, deleteBg } from '@/utils/db';
 import useConfigStore from '@/hooks/useConfigStore';
 import useDisplayStore from '@/hooks/useDisplayStore';
 
@@ -12,8 +12,8 @@ import BgCrop from './BgCrop';
 import Radio from '@/components/common/Radio';
 
 import type { Option } from '@/components/common/Radio';
-import { useImmer, type DraftFunction } from 'use-immer';
-import { current } from 'immer';
+import { useImmer } from 'use-immer';
+import CloseX from '@/components/common/CloseX';
 
 interface Props extends React.HTMLAttributes<HTMLDivElement> {}
 
@@ -37,12 +37,14 @@ interface BDProps {
   item: Bg,
   idx: number,
   switchBg: (record: Bg, idx: number) => Promise<void>,
+  deleteBg:  (key: string, idx: number) => Promise<void>
 }
 
 const BgDisplay = ({
   item,
   idx,
-  switchBg
+  switchBg,
+  deleteBg,
 }: BDProps)=> {
   const url = useMemo(()=> URL.createObjectURL(item.blob), [item.blob]);
 
@@ -59,7 +61,7 @@ const BgDisplay = ({
       data-selected={item.id===background.key}
       onClick={async ()=> {
         await switchBg(item, idx)
-      } }
+      }}
     >
       <div
         className={classes.bgContain}
@@ -71,6 +73,11 @@ const BgDisplay = ({
         />
       </div>
       <p className={classes.bgName}>{item.name}</p>
+      <CloseX 
+        onClick={async ()=> {
+          deleteBg(item.id, idx);
+        }} 
+      />
     </div>
   )
 }
@@ -110,7 +117,16 @@ const BgConfigItem = ({
       draft.splice(idx, 1);
       draft.push(newBg);
     })
-  }, [setBgList])
+  }, [setBgList]);
+
+  const delBg = useCallback(async (key: string, idx: number)=> {
+    await deleteBg(key);
+    setBgList(draft=> {
+      draft.splice(idx, 1);
+      const bg = draft.at(-1);
+      bg && setBackground(bg?.id);
+    });
+  }, [setBgList]);
 
   return (
     <>
@@ -181,11 +197,13 @@ const BgConfigItem = ({
               />
             </label>
             {bgList.toReversed().map((item, idx, arr)=> (
+              // idx 逆序
               <BgDisplay 
                 key={item.id} 
                 item={item}
+                idx={arr.length-1 - idx} // idx正序
                 switchBg={switchBg}
-                idx={arr.length-1 - idx}
+                deleteBg={delBg}
               />
             ))}
           </div>

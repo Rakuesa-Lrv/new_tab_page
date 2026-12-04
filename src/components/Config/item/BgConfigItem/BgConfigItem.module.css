@@ -89,6 +89,7 @@
 
 
 .bgDisplay {
+  position: relative;
   transition: all .15s;
   display: inline-flex;
   flex-direction: column;
