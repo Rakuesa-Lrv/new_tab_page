@@ -1,5 +1,33 @@
 :root {
+  --imgWidth: 14rem;
+
+  --drop-color: #1e1e1e33;
+
   --line-color: #d8e6f2;
+
+  --shadow-color: #697c8c7f;
+  --focus-color: #5487b79a;
+  --light-color: #cadfeec0;
+  --bg-color: #d2e6f67f;
+  --font-color: #1c3041d2;
+
+  /* --solid-bg-color: #c4cbd15d; */
+
+  --separate-color: #8cafcbb7;
+  --separate-shadow-color: #80a2beb7;
+  --underline-color: #5c86aba4;
+  --underline-focus-color: #3b61a3b2;
+
+  --selected-color: #3f8fcdba;
+  --selection-font-color: #f2e6fa9e;
+
+  --solid-bg-color: #bfd8ebc0;
+  --temp-solid-color: #d0f3f2bb;
+
+  --warn-bg-color: #eecad2c0;
+  --warn-font-color: #e41441d6;
+  --warn-focus-color: #f1b4c2c0;
+  --warn-shadow-color: #cf5b767f;
 }
 
 * {
@@ -32,6 +60,10 @@ label:has(
   >input[type='submit']
 ) {
   cursor: pointer;
+}
+input:disabled,
+button:disabled {
+  cursor: not-allowed;
 }
 
 body {

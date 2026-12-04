@@ -14,6 +14,7 @@ import type { act } from '@/hooks/useDisplayStore';
 
 import CloseX from '@/components/common/CloseX';
 import CheckBox from '@/components/common/CheckBox';
+import Btn from '@/components/common/Btn';
 
 interface Input extends Omit<Shortcut, 'id'> {
   isCustomIcon: boolean,
@@ -66,7 +67,7 @@ const SimpleForm = ({
 
   return (
     <div
-        className={classes.add}
+        className={classes.simple}
       >
         <CloseX 
           onClick={()=> {
@@ -74,7 +75,7 @@ const SimpleForm = ({
           }}
         />
         <div
-          className={classes.addForm}
+          className={classes.simpleForm}
         >
           <p
             className={classes.legend}
@@ -181,15 +182,11 @@ const SimpleForm = ({
               className={classes.btnList}
             >
               { children }
-              <button 
-                type='button'
-                onClick={()=> {
-                  dispatch({ display: 'close', act: act });
-                }}
+              <Btn
+                onClick={()=> dispatch({ display: 'close', act: act })}
               >
                 取消
-              </button>
-
+              </Btn>
             </div>
           </form>
         </div>

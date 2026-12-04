@@ -6,6 +6,7 @@ import { TextAlignJustifyIcon ,TrashIcon, Pencil1Icon, ResetIcon } from '@radix-
 import useConfigStore, { type Shortcut } from '@/hooks/useConfigStore';
 import useDisplayStore from '@/hooks/useDisplayStore';
 import useStoreField from '@/hooks/useStoreField';
+import HoverBtn from '@/components/common/HoverBtn';
 
 interface Props extends React.HTMLAttributes<HTMLDivElement>, Omit<Shortcut, 'id'> {
   tar: Shortcut['id'],
@@ -119,18 +120,14 @@ const ShortcutItem = (props: Props)=> {
       </div>
 
       {props.isAdd || props.isExample || (
-        <div
-          className={classes.more}
-          onClick={(e)=> {
-            e.stopPropagation();
-            dispatch({ display: 'swap', act: 'reverse', tar: props.tar });
-          }}
+        <HoverBtn
+          onClick={()=> dispatch({ display: 'swap', act: 'reverse', tar: props.tar })}
         >
           {isReversed
             ? <ResetIcon />
             : <TextAlignJustifyIcon />
           }
-        </div>
+        </HoverBtn>
       )}
     </div>
   )

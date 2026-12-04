@@ -1,0 +1,20 @@
+.modal {
+  background-color: var(--bg-color);
+  backdrop-filter: blur(2px);
+  box-shadow: 
+    -2px 0px 2px var(--shadow-color),
+    2px 0px 2px var(--shadow-color),
+    0px -2px 2px var(--shadow-color),
+    0px 2px 2px var(--shadow-color);
+  position: relative;
+
+  border-radius: .6rem;
+  padding: 1.4rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .8rem;
+
+  color: var(--font-color);
+}
+

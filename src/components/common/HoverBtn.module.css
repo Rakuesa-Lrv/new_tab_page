@@ -1,0 +1,47 @@
+.hoverBtn {
+  color: var(--font-color);
+  position: absolute;
+  z-index: 2;
+  top: .4rem;
+  right: .2rem;
+  opacity: 0;
+  transition: all .2s ease-in;
+  min-height: 0;
+  width: 1.2rem;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  aspect-ratio: 1/1;
+  border-radius: 9999rem;
+  background-color: var(--solid-bg-color);
+  box-shadow: 
+    -1px 0px 2px var(--shadow-color),
+    1px 0px 2px var(--shadow-color),
+    0px -1px 2px var(--shadow-color),
+    0px 1px 2px var(--shadow-color);
+}
+.hoverBtn[data-warn='true'] {
+  color: var(--warn-font-color);
+  background-color: var(--warn-bg-color);
+  box-shadow: 
+    -1px 0px 2px var(--warn-shadow-color),
+    1px 0px 2px var(--warn-shadow-color),
+    0px -1px 2px var(--warn-shadow-color),
+    0px 1px 2px var(--warn-shadow-color);
+}
+
+:has(.hoverBtn):hover>.hoverBtn {
+  opacity: 1;
+}
+
+.hoverBtn:hover {
+  background-color: var(--light-color);
+  box-shadow: 
+    -1px 0px 2px var(--focus-color),
+    1px 0px 2px var(--focus-color),
+    0px -1px 2px var(--focus-color),
+    0px 1px 2px var(--focus-color);
+}
+.hoverBtn[data-warn='true']:hover {
+  background-color: var(--warn-focus-color);
+}

@@ -1,15 +1,18 @@
 import Backdrop from '@/components/Backdrop';
 
 import SimpleForm from './SimpleForm';
+import Btn from '@/components/common/Btn';
 
 const AddForm = ()=> {
 
   return (
     <Backdrop>
       <SimpleForm act='add' title='添加快捷方式'>
-        <button type='submit'>
-          <span>添加</span>
-        </button>
+        <Btn
+          type='submit'
+        >
+          添加
+        </Btn>
       </SimpleForm>
     </Backdrop>
   )

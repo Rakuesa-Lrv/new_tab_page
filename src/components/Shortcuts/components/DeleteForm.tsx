@@ -1,11 +1,11 @@
-import classes from './DeleteForm.module.css';
-
 import Backdrop from '@/components/Backdrop';
 
 import SimpleForm from './SimpleForm';
 import useStoreField from '@/hooks/useStoreField';
 import useDisplayStore from '@/hooks/useDisplayStore';
 import useConfigStore from '@/hooks/useConfigStore';
+
+import Btn from '@/components/common/Btn';
 
 
 const DeleteForm = ()=> {
@@ -24,16 +24,15 @@ const DeleteForm = ()=> {
   return (
     <Backdrop>
       <SimpleForm act='delete' initial={initial} title='删除快捷方式'>
-        <button 
-          type='button'
-          className={classes.deleta}
+        <Btn
+          warn
           onClick={()=> {
             initial && changeShortcut({ type: 'DELETE', id: initial?.id })
             dispatch({ display: 'close', act: 'delete' })
           }}
         >
-          <span>删除</span>
-        </button>
+          删除
+        </Btn>
       </SimpleForm>
     </Backdrop>
   )

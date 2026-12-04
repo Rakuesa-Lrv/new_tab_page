@@ -1,4 +1,3 @@
-
 .bg {
   width: 100%;
   height: 100%;
@@ -19,6 +18,5 @@
   background-position: center;
   background-image: var(--bgi);
   filter: blur(var(--blur));
-  transform: scale(var(--scale));
   inset: var(--inset)
 }

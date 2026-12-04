@@ -28,25 +28,25 @@
 .radioItem {
   width: 1rem;
   height: 1rem;
-  border: #697c8c7f solid .01rem;
+  border: var(--shadow-color) solid .01rem;
   box-shadow: 
-    -1px 0px 1px var(--shadow),
-    1px 0px 1px var(--shadow),
-    0px -1px 1px var(--shadow),
-    0px 1px 1px var(--shadow);
-  background-color: #d2e6f67f;
+    -1px 0px 1px var(--shadow-color),
+    1px 0px 1px var(--shadow-color),
+    0px -1px 1px var(--shadow-color),
+    0px 1px 1px var(--shadow-color);
+  background-color: var(--bg-color);
   border-radius: 50%;
   position: relative;
 }
 .radioItem:hover,
 .radioItem:checked,
 .radioItem:focus-visible {
-  background-color: #cadfeec0;
+  background-color: var(--light-color);
     box-shadow: 
-    -1px 0px 2px var(--focus),
-    1px 0px 2px var(--focus),
-    0px -1px 2px var(--focus),
-    0px 1px 2px var(--focus);
+    -1px 0px 2px var(--focus-color),
+    1px 0px 2px var(--focus-color),
+    0px -1px 2px var(--focus-color),
+    0px 1px 2px var(--focus-color);
 
 }
 .radioItem:checked::after{
@@ -57,11 +57,10 @@
 
   height: 64%;
   aspect-ratio: 1/1;
-  background-color: #4fa0f197;
-  --shadow: #72b7da57;
+  background-color: var(--selected-color);
   box-shadow: 
-    -1px 0px 1px var(--shadow),
-    1px 0px 1px var(--shadow),
-    0px -1px 1px var(--shadow),
-    0px 1px 1px var(--shadow);
+    -1px 0px 1px var(--shadow-color),
+    1px 0px 1px var(--shadow-color),
+    0px -1px 1px var(--shadow-color),
+    0px 1px 1px var(--shadow-color);
 }

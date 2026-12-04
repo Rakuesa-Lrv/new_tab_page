@@ -10,7 +10,7 @@
   align-items: center;
 
   transition: all .4s;
-  color: #1c3041d2;
+  color: var(--font-color);
 
   position: absolute;
   right: .6rem;
@@ -21,7 +21,6 @@
 }
 .closeIcon:hover {
   transform: scale(1.2);
-
   transform: rotateZ(90deg);
-  color: #db3315de;
+  color: #ff4322f3;
 }

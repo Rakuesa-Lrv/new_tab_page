@@ -1,16 +1,11 @@
-:root {
-  --shadow: #697c8c7f;
-  --focus: #5487b79a;
-}
-
-.add {
-  background-color: #d2e6f67f;
+.simple {
+  background-color: var(--bg-color);
   backdrop-filter: blur(2px);
   box-shadow: 
-    -2px 0px 2px var(--shadow),
-    2px 0px 2px var(--shadow),
-    0px -2px 2px var(--shadow),
-    0px 2px 2px var(--shadow);
+    -2px 0px 2px var(--shadow-color),
+    2px 0px 2px var(--shadow-color),
+    0px -2px 2px var(--shadow-color),
+    0px 2px 2px var(--shadow-color);
   position: relative;
 
   border-radius: .6rem;
@@ -20,11 +15,11 @@
   align-items: center;
   gap: .8rem;
 
-  color: #1c3041d2;
+  color: var(--font-color);
 
 }
 
-.addForm {
+.simpleForm {
   display: grid;
   gap: .8rem;
 }
@@ -51,11 +46,11 @@
 }
 
 .form>label>input[type='text'] {
-  border-bottom: #5c86aba4 solid .1rem;
+  border-bottom: var(--underline-color) solid .1rem;
   width: 40ch;
 }
 .form>label>input[type='text']:focus-visible {
-  border-bottom: #3b61a3b2 solid .1rem;
+  border-bottom: var(--underline-focus-color) solid .1rem;
 
 }
 .form>label>span {
@@ -66,24 +61,6 @@
   display: inline-flex;
   justify-content: end;
   gap: .8rem;
-}
-.btnList>button {
-  border-radius: .3rem;
-  background-color: #c4cbd15d;
-
-  box-shadow: 
-    -2px 0px 2px var(--shadow),
-    2px 0px 2px var(--shadow),
-    0px 2px 2px var(--shadow);
-}
-.btnList>button:hover,
-.btnList>button:focus-visible {
-  background-color: #cadfeec0;
-  box-shadow: 
-    -1px 0px 2px var(--focus),
-    1px 0px 2px var(--focus),
-    0px -1px 2px var(--focus),
-    0px 1px 2px var(--focus);
 }
 
 .display {

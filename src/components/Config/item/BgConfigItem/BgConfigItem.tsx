@@ -13,7 +13,11 @@ import Radio from '@/components/common/Radio';
 
 import type { Option } from '@/components/common/Radio';
 import { useImmer } from 'use-immer';
-import CloseX from '@/components/common/CloseX';
+import HoverBtn from '@/components/common/HoverBtn';
+import { TrashIcon } from '@radix-ui/react-icons';
+import Modal from '@/components/common/Modal';
+import Btn from '@/components/common/Btn';
+import { current } from 'immer';
 
 interface Props extends React.HTMLAttributes<HTMLDivElement> {}
 
@@ -36,49 +40,112 @@ const blurOptions = [
 interface BDProps {
   item: Bg,
   idx: number,
+  arr: Bg[],
   switchBg: (record: Bg, idx: number) => Promise<void>,
-  deleteBg:  (key: string, idx: number) => Promise<void>
+  delBg:  (key: string, idx: number) => Promise<void>
 }
 
 const BgDisplay = ({
   item,
   idx,
+  arr,
   switchBg,
-  deleteBg,
+  delBg,
 }: BDProps)=> {
-  const url = useMemo(()=> URL.createObjectURL(item.blob), [item.blob]);
 
-  useEffect(()=> (()=> URL.revokeObjectURL(url)), [url]);
+  const [url, setUrl] = useState<string|null>(null);
+
+  useEffect(()=> {
+    if(!item.blob) return;
+    const objeceUrl = URL.createObjectURL(item.blob);
+    setUrl(objeceUrl);
+    return ()=> {
+      url && URL.revokeObjectURL(url);
+      setUrl(null);
+    }
+  }, [item.id]);
 
   const { background, setBackground } = useStoreField(useConfigStore, [
     'background',
     'setBackground',
-  ])
+  ]);
+  const { showDeleteBg, tar, dispatch } = useStoreField(useDisplayStore, [
+    'showDeleteBg',
+    'tar',
+    'dispatch',
+  ]);
+
+  const selected = item.id===background.key;
+  const isOnly = arr.length===1;
 
   return (
-    <div
-      className={classes.bgDisplay}
-      data-selected={item.id===background.key}
-      onClick={async ()=> {
-        await switchBg(item, idx)
-      }}
-    >
+    <>
+      {showDeleteBg && tar===item.id &&
+        <Modal
+          className={classes.confirm}
+          onClose={()=> dispatch({ act: 'deleteBg', display: 'close' })}
+        >
+          <p>你确定要删除这张背景图片吗?</p>
+          <img 
+            className={`${classes.bgImg} ${classes.confirmImg}`}
+            src={url ?? undefined}
+            alt={item.name}
+          />
+          <p>'{item.name}'将会永久失去!(真的很久!)</p>
+          {selected && !isOnly && <p>(当前正在使用中 删除后会替换成历史背景中最后使用过的那一张)</p>}
+          {isOnly && <p>(当前历史背景中无可替换的图片 删除后将切换到默认背景)</p>}
+          <div
+            className={classes.btnList}
+          >
+            <Btn
+              warn
+              onClick={async ()=> {
+                delBg(item.id, idx);
+                console.log(idx);
+                let curr: Bg | undefined;
+                selected
+                ? ( curr = arr.at(-2) )
+                : ( curr = arr.at(-1) );
+                curr && setBackground(curr.id);
+              }}
+            >
+              删除
+            </Btn>
+
+            <Btn
+              onClick={()=> dispatch({ act: 'deleteBg', display: 'close' })}
+            >
+              取消
+            </Btn>
+          </div>
+        </Modal>
+      }
       <div
-        className={classes.bgContain}
-      >
-        <img 
-          className={classes.bgImg}
-          src={url}
-          alt={item.name}
-        />
-      </div>
-      <p className={classes.bgName}>{item.name}</p>
-      <CloseX 
+        className={classes.bgDisplay}
+        data-selected={selected}
         onClick={async ()=> {
-          deleteBg(item.id, idx);
-        }} 
-      />
-    </div>
+          await switchBg(item, idx)
+        }}
+      >
+        <div
+          className={classes.bgContain}
+        >
+          <img 
+            className={classes.bgImg}
+            src={url ?? undefined}
+            alt={item.name}
+          />
+        </div>
+        <p className={classes.bgName}>{selected && `(使用中) `}{item.name}</p>
+        <HoverBtn
+          warn
+          onClick={()=> dispatch({ act: 'deleteBg', display: 'open', tar: item.id })}
+        >
+          <TrashIcon />
+        </HoverBtn>
+      </div>
+    </>
+
   )
 }
 
@@ -90,7 +157,8 @@ const BgConfigItem = ({
 
   const { showCrop, dispatch } = useStoreField(useDisplayStore, [
     'showCrop',
-    'dispatch'
+    'showDeleteBg',
+    'dispatch',
   ])
   
   const { background, setBackground, setBlur } = useStoreField(useConfigStore, [
@@ -123,14 +191,12 @@ const BgConfigItem = ({
     await deleteBg(key);
     setBgList(draft=> {
       draft.splice(idx, 1);
-      const bg = draft.at(-1);
-      bg && setBackground(bg?.id);
     });
   }, [setBgList]);
 
   return (
     <>
-      {showCrop && <BgCrop  switchBg={switchBg} />}
+      { showCrop && <BgCrop  switchBg={switchBg} /> }
       <div
         className={`${classes.bgConfig} ${className}`}
       >
@@ -196,14 +262,14 @@ const BgConfigItem = ({
                 }}
               />
             </label>
-            {bgList.toReversed().map((item, idx, arr)=> (
-              // idx 逆序
+            {bgList.toReversed().map((item, idx, arr)=> ( // idx逆序 arr也是逆序
               <BgDisplay 
                 key={item.id} 
                 item={item}
                 idx={arr.length-1 - idx} // idx正序
+                arr={arr.toReversed()} // arr正序
                 switchBg={switchBg}
-                deleteBg={delBg}
+                delBg={delBg}
               />
             ))}
           </div>

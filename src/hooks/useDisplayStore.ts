@@ -4,11 +4,12 @@ import { immer } from "zustand/middleware/immer";
 import type { Shortcut } from "./useConfigStore";
 import { configItem } from "@/types/config";
 import { act } from "react";
+import type { Bg } from "@/utils/db";
 
 const displayC = ['close', 'open', 'swap'] as const;
 type display = typeof displayC[number];
 
-const actC = ['add', 'update', 'delete', 'reverse', 'config', 'crop'] as const;
+const actC = ['add', 'update', 'delete', 'reverse', 'config', 'crop', 'deleteBg'] as const;
 export type act = typeof actC[number];
 
 type CapDisplayItem = Capitalize<act>;
@@ -25,6 +26,7 @@ type Action =
 | { display: Extract<display, 'close'>, act: act }
 | { display: Extract<display, 'open' | 'close'>, act: Extract<act, 'add' | 'config'> }
 | { display: Extract<display, 'open' | 'close'>, act: Extract<act, 'update' | 'delete'>, tar: Shortcut['id'] }
+| { display: Extract<display, 'open' | 'close'>, act: Extract<act, 'deleteBg'>, tar: Bg['id'] }
 | { display: Extract<display, 'close' |'swap'>, act: Extract<act, 'reverse'>, tar: Shortcut['id'] }
 ;
 
@@ -36,6 +38,7 @@ const useDisplayStore = create(immer(combine(
     showReverse: false,
     showConfig: false,
     showCrop: false,
+    showDeleteBg: false,
     tar: '',
     cropImg: {url: '', name: ''},
   } as State,
@@ -51,7 +54,7 @@ const useDisplayStore = create(immer(combine(
           }
           case "open": {
             draft[show] ||= true;
-            (action.act==='update' || action.act==='delete') && (draft.tar = action.tar);
+            (action.act==='update' || action.act==='delete' || action.act==='deleteBg') && (draft.tar = action.tar);
             break;
           }
           case "swap": {

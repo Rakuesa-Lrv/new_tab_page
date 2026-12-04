@@ -1,21 +1,15 @@
-:root {
-  --imgWidth: 14rem;
-  --shadow: #697c8c7f;
-  --focus: #5487b79a;
-}
-
 .config {
   user-select: none;
   position: relative;
   width: 65%;
   display: flex;
   backdrop-filter: blur(2px);
-  background-color: #d2e6f67f;
+  background-color: var(--bg-color);
   box-shadow: 
-    -2px 0px 2px var(--shadow),
-    2px 0px 2px var(--shadow),
-    0px -2px 2px var(--shadow),
-    0px 2px 2px var(--shadow);
+    -2px 0px 2px var(--shadow-color),
+    2px 0px 2px var(--shadow-color),
+    0px -2px 2px var(--shadow-color),
+    0px 2px 2px var(--shadow-color);
   border-radius: .6rem;
   overflow: hidden;
 }
@@ -25,7 +19,6 @@
 
 .configList {
   display: flex;
-  /* justify-content: center; */
   align-items: center;
   flex-direction: column;
 
@@ -43,18 +36,18 @@
   cursor: pointer;
 }
 .configOption:hover {
+  background-color: var(--bg-color);
   box-shadow: 
-    -2px 0px 2px var(--shadow),
-    2px 0px 2px var(--shadow),
-    0px -2px 2px var(--shadow),
-    0px 2px 2px var(--shadow);
-  background-color: #d2e6f67f;
+    -2px 0px 2px var(--shadow-color),
+    2px 0px 2px var(--shadow-color),
+    0px -2px 2px var(--shadow-color),
+    0px 2px 2px var(--shadow-color);
 }
 .configOption[data-selected='true'] {
   box-shadow: 
-    -1px 0px 2px var(--focus),
-    1px 0px 2px var(--focus),
-    0px -1px 2px var(--focus),
-    0px 1px 2px var(--focus);
-  background-color: #cadfeec0;
+    -1px 0px 2px var(--focus-color),
+    1px 0px 2px var(--focus-color),
+    0px -1px 2px var(--focus-color),
+    0px 1px 2px var(--focus-color);
+  background-color: var(--light-color);
 }

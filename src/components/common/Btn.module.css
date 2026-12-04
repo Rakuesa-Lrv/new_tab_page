@@ -1,0 +1,35 @@
+.btn {
+  border-radius: .3rem;
+  background-color: var(--solid-bg-color);
+  color: var(--font-color);
+
+  box-shadow: 
+  -1px 0px 2px var(--shadow-color),
+    1px 0px 2px var(--shadow-color),
+    0px -1px 2px var(--shadow-color),
+    0px 1px 2px var(--shadow-color);
+}
+.btn[data-warn='true'],
+.btn[data-warn='true']:hover,
+.btn[data-warn='true']:focus-visible {
+  color: var(--warn-font-color);
+  background-color: var(--warn-bg-color);
+  box-shadow: 
+    -1px 0px 2px var(--warn-shadow-color),
+    1px 0px 2px var(--warn-shadow-color),
+    0px -1px 2px var(--warn-shadow-color),
+    0px 1px 2px var(--warn-shadow-color);
+}
+.btn:hover,
+.btn:focus-visible {
+  background-color: var(--light-color);
+  box-shadow: 
+    -1px 0px 2px var(--focus-color),
+    1px 0px 2px var(--focus-color),
+    0px -1px 2px var(--focus-color),
+    0px 1px 2px var(--focus-color);
+}
+.btn[data-warn='true']:hover,
+.btn[data-warn='true']:focus-visible {
+  background-color: var(--warn-focus-color);
+}

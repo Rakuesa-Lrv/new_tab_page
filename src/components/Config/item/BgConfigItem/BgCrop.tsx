@@ -5,7 +5,7 @@ import CloseX from '@/components/common/CloseX';
 import { useState } from 'react';
 
 import Cropper, { type Area } from 'react-easy-crop';
-import { addBgFromBg, addBgFromFile, createBg } from '@/utils/db';
+import { createBg, putBg } from '@/utils/db';
 import useStoreField from '@/hooks/useStoreField';
 import useDisplayStore from '@/hooks/useDisplayStore';
 import getCropped from '@/utils/getCropped';
@@ -33,15 +33,18 @@ const BgCrop = ({
   const [crop, setCrop] = useState({ x: 0, y: 0 });
   const [zoom, setZoom] = useState(1);
   const [croppedAreaPixels, setCroppedAreaPixels] = useState<Area|null>(null);
+  const [isDisable, setIsDisable] = useState(false);
 
   const handleCrop = async ()=> {
     if(!croppedAreaPixels) return;
+    setIsDisable(true);
     try {
       const blob = await getCropped(cropImg.url, croppedAreaPixels);
       const file = new File([blob], cropImg.name)
       const bg = createBg(file);
-      const key = await addBgFromBg(bg);
-      dispatch({ act: 'crop', display: 'close' })
+      const key = await putBg(bg);
+      dispatch({ act: 'crop', display: 'close' });
+      setIsDisable(false);
       setBackground(key);
       switchBg(bg, Number.MAX_SAFE_INTEGER);
     }catch {
@@ -54,7 +57,12 @@ const BgCrop = ({
 
       <div
         className={classes.cropContainer}
+        style={{
+          pointerEvents: isDisable? 'none': 'auto',
+          cursor: isDisable? 'not-allowed': 'auto',
+        }}
       >
+        
         <Cropper
           image={cropImg.url}
           crop={crop}
@@ -80,6 +88,13 @@ const BgCrop = ({
             URL.revokeObjectURL(cropImg.url);
           }}
         />
+        { isDisable && 
+          <div className={classes.tips}>
+            <p>
+              图像上传中...
+            </p>
+          </div> 
+        }
       </div>
     </Backdrop>
 

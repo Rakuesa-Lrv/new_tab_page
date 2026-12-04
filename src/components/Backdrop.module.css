@@ -5,7 +5,7 @@
   position: fixed;
   top: 0;
   left: 0;
-  background-color: rgba(30, 30, 30, .2);
+  background-color: var(--drop-color);
   display: flex;
   justify-content: center;
   align-items: center;
