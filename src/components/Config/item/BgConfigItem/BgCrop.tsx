@@ -5,13 +5,21 @@ import CloseX from '@/components/common/CloseX';
 import { useState } from 'react';
 
 import Cropper, { type Area } from 'react-easy-crop';
-import { addBg } from '@/utils/db';
+import { addBgFromBg, addBgFromFile, createBg } from '@/utils/db';
 import useStoreField from '@/hooks/useStoreField';
 import useDisplayStore from '@/hooks/useDisplayStore';
 import getCropped from '@/utils/getCropped';
 import useConfigStore from '@/hooks/useConfigStore';
 
-const BgCrop = ()=> {
+import type { Bg } from '@/utils/db';
+
+interface Props {
+  switchBg: (record: Bg, idx: number) => Promise<void>,
+}
+
+const BgCrop = ({
+  switchBg
+}: Props)=> {
 
   const { cropImg, dispatch } = useStoreField(useDisplayStore, [
     'cropImg',
@@ -31,9 +39,11 @@ const BgCrop = ()=> {
     try {
       const blob = await getCropped(cropImg.url, croppedAreaPixels);
       const file = new File([blob], cropImg.name)
-      const key = await addBg(file);
+      const bg = createBg(file);
+      const key = await addBgFromBg(bg);
       dispatch({ act: 'crop', display: 'close' })
       setBackground(key);
+      switchBg(bg, Number.MAX_SAFE_INTEGER);
     }catch {
       console.error('crop error');
     }

@@ -3,8 +3,8 @@ import classes from './BgConfigItem.module.css';
 import useStoreField from '@/hooks/useStoreField';
 import uploadIcon from '@/assets/upload.svg';
 
-import { use, useEffect, useMemo, useRef, useState, type RefObject } from 'react';
-import { getAllBg, addBg, type Bg, putBg, getBg } from '@/utils/db';
+import { use, useCallback, useEffect, useMemo, useRef, useState, type RefObject } from 'react';
+import { getAllBg, addBgFromFile, type Bg, putBg, getBg } from '@/utils/db';
 import useConfigStore from '@/hooks/useConfigStore';
 import useDisplayStore from '@/hooks/useDisplayStore';
 
@@ -13,6 +13,7 @@ import Radio from '@/components/common/Radio';
 
 import type { Option } from '@/components/common/Radio';
 import { useImmer, type DraftFunction } from 'use-immer';
+import { current } from 'immer';
 
 interface Props extends React.HTMLAttributes<HTMLDivElement> {}
 
@@ -34,14 +35,14 @@ const blurOptions = [
 
 interface BDProps {
   item: Bg,
-  bgList: Bg[],
-  setBgList: (arg: Bg[] | DraftFunction<Bg[]>) => void,
+  idx: number,
+  switchBg: (record: Bg, idx: number) => Promise<void>,
 }
 
 const BgDisplay = ({
   item,
-  bgList,
-  setBgList,
+  idx,
+  switchBg
 }: BDProps)=> {
   const url = useMemo(()=> URL.createObjectURL(item.blob), [item.blob]);
 
@@ -56,19 +57,9 @@ const BgDisplay = ({
     <div
       className={classes.bgDisplay}
       data-selected={item.id===background.key}
-      onClick={()=> {
-        const selectedBgIdx = bgList.findIndex(value=> value.id===item.id);
-        const selBg = bgList[selectedBgIdx];
-        selBg && (()=> {
-          const newBg = {...selBg, date: Date.now()};
-          putBg(newBg);
-          setBackground(item.id);
-          setBgList(draft=> {
-            draft.splice(selectedBgIdx, 1);
-            draft.push(newBg);
-          })
-        })();
-      }}
+      onClick={async ()=> {
+        await switchBg(item, idx)
+      } }
     >
       <div
         className={classes.bgContain}
@@ -110,9 +101,20 @@ const BgConfigItem = ({
     })();
   }, []);
 
+  const switchBg = useCallback(async (record: Bg, idx: number)=> {
+    const newDate = Math.max(Date.now(), (bgList.at(-1)?.date ?? 0)+1);
+    const newBg: Bg = { ...record, date: newDate };
+    const key = await putBg(newBg);
+    setBackground(key);
+    setBgList(draft=> {
+      draft.splice(idx, 1);
+      draft.push(newBg);
+    })
+  }, [setBgList])
+
   return (
     <>
-      {showCrop && <BgCrop/>}
+      {showCrop && <BgCrop  switchBg={switchBg} />}
       <div
         className={`${classes.bgConfig} ${className}`}
       >
@@ -178,12 +180,12 @@ const BgConfigItem = ({
                 }}
               />
             </label>
-            {bgList.toReversed().map(item=> (
+            {bgList.toReversed().map((item, idx, arr)=> (
               <BgDisplay 
                 key={item.id} 
-                item={item} 
-                bgList={bgList} 
-                setBgList={setBgList} 
+                item={item}
+                switchBg={switchBg}
+                idx={arr.length-1 - idx}
               />
             ))}
           </div>

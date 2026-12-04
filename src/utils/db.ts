@@ -21,14 +21,21 @@ export const dbPromise = openDB<BgDB>('bgDb', 2, {
   upgrade: (db)=> db.createObjectStore('backgrounds', { keyPath: 'id' }).createIndex('selectedAt', 'date')
 })
 
-export const addBg = async (file: File)=> {
-  const db = await dbPromise;
-  return await db.add('backgrounds', {
+export const createBg = (file: File)=> {
+  return {
     id: crypto.randomUUID(),
     blob: file,
     name: file.name,
     date: Date.now(),
-  })
+  }
+}
+export const addBgFromBg = async (bg: Bg)=> {
+  const db = await dbPromise;
+  return await db.add('backgrounds', bg);
+}
+export const addBgFromFile = async (file: File)=> {
+  const db = await dbPromise;
+  return await db.add('backgrounds', createBg(file));
 }
 export const putBg = async (bg: Bg)=> {
   const db = await dbPromise;
